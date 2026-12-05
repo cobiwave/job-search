@@ -1,10 +1,20 @@
 import type { Db } from '../db/client.js';
-import { filterNewJobs, findJobsByStatus, finishRun, insertJobs, saveRuleResults, startRun } from '../db/repo.js';
+import {
+  countByStatus,
+  filterNewJobs,
+  findJobsByStatus,
+  finishRun,
+  insertJobs,
+  monthSpendUsd,
+  saveRuleResults,
+  startRun,
+} from '../db/repo.js';
 import type { JobRow, JobStatus, NewJobRow, SourceRunStats } from '../db/schema.js';
 import type { Job } from '../domain/job.js';
 import { createLogger } from '../lib/logger.js';
 import type { SourceAdapter } from '../sources/types.js';
 import { buildFunnel, type Funnel } from './funnel.js';
+import { formatRunSummary, notifyQueue, type NotifierDeps, type NotifySummary } from './notify.js';
 import { evaluateJob, type CompiledRules, type RuleResult } from './rules.js';
 import { scoreQueue, type ScoreQueueSummary, type ScorerDeps } from './score-queue.js';
 
@@ -14,6 +24,12 @@ export interface RunOptions {
   rules: CompiledRules;
   /** null = no se llama al LLM (dry-run o sin OPENAI_API_KEY). */
   scorer: ScorerDeps | null;
+  /** Por qué no corre el LLM (va al resumen de Telegram). */
+  llmSkipReason?: string | null;
+  /** null = sin Telegram (falta token/chat id). Con `send: null` es dry-run: imprime y no manda. */
+  notifier: NotifierDeps | null;
+  /** Presupuesto mensual del LLM, para el resumen. */
+  monthlyBudgetUsd?: number;
 }
 
 export interface RulesSummary {
@@ -27,6 +43,7 @@ export interface RunSummary {
   newJobs: NewJobRow[];
   rules: RulesSummary;
   llm: ScoreQueueSummary | null;
+  notify: NotifySummary | null;
 }
 
 const log = createLogger('run');
@@ -85,7 +102,8 @@ export async function runScan(db: Db, opts: RunOptions): Promise<RunSummary> {
   // 4. LLM: puntúa la cola `queued` (incluye lo que quedó de corridas anteriores por el tope).
   const llm = opts.scorer ? await scoreQueue(db, opts.scorer) : null;
 
-  // 5. Telegram: próximo paso.
+  // 5. Telegram: jobs con ★ no notificados (incluye los que fallaron en corridas anteriores).
+  const notify = opts.notifier ? await notifyQueue(db, opts.notifier) : null;
 
   await finishRun(db, runId, {
     sources: stats,
@@ -95,8 +113,32 @@ export async function runScan(db: Db, opts: RunOptions): Promise<RunSummary> {
     promptTokens: llm?.promptTokens ?? 0,
     completionTokens: llm?.completionTokens ?? 0,
     costUsd: llm?.costUsd ?? 0,
+    notified: notify && !notify.dryRun ? notify.sent.length : 0,
   });
-  return { runId, sources: stats, newJobs: fresh, rules, llm };
+
+  // 6. Resumen de la corrida en Telegram, siempre (aunque no haya novedades): confirma que el cron corre.
+  if (opts.notifier?.send) {
+    const text = formatRunSummary({
+      runId,
+      newJobs: fresh.length,
+      passedRules: passed,
+      llmScored: llm?.scored.length ?? 0,
+      llmSkipped: opts.scorer ? null : (opts.llmSkipReason ?? 'deshabilitado'),
+      queued: await countByStatus(db, 'queued'),
+      notified: notify?.sent.length ?? 0,
+      pendingNotify: notify?.remaining ?? 0,
+      costUsd: llm?.costUsd ?? 0,
+      monthSpendUsd: await monthSpendUsd(db),
+      monthBudgetUsd: opts.monthlyBudgetUsd ?? 0,
+      sourceErrors: Object.fromEntries(Object.entries(stats).map(([k, v]) => [k, v.errors.length])),
+    });
+    try {
+      await opts.notifier.send(text);
+    } catch (err) {
+      log.warn(`No se pudo mandar el resumen a Telegram: ${err instanceof Error ? err.message : err}`);
+    }
+  }
+  return { runId, sources: stats, newJobs: fresh, rules, llm, notify };
 }
 
 /**

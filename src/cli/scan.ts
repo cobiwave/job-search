@@ -5,9 +5,11 @@ import { createDb, migrateDb } from '../db/client.js';
 import { createLogger } from '../lib/logger.js';
 import { createOpenAiComplete } from '../lib/openai.js';
 import { formatFunnel } from '../pipeline/funnel.js';
+import type { NotifierDeps, NotifySummary } from '../pipeline/notify.js';
 import { applyRules, runScan, type RulesSummary, type RunSummary } from '../pipeline/run.js';
 import { scoreQueue, type ScoreQueueSummary, type ScorerDeps } from '../pipeline/score-queue.js';
 import { buildSources } from '../sources/registry.js';
+import { telegramFromEnv } from './telegram-deps.js';
 
 const log = createLogger('scan');
 
@@ -74,7 +76,28 @@ function buildScorer(llmLimit: number | undefined): { scorer: ScorerDeps | null;
   };
 }
 
-function printSummary(summary: RunSummary, llmSkipReason: string | null) {
+function printNotifyReport(n: NotifySummary | null, reason: string | null) {
+  console.log('\n── Telegram ────────────────────────────────────');
+  if (!n) {
+    console.log(`  (sin Telegram: ${reason})`);
+    return;
+  }
+  const verb = n.dryRun ? 'se mandarían' : 'enviados';
+  console.log(`  ${n.sent.length} ${verb} · con error: ${n.failed.length} · pendientes: ${n.remaining}`);
+  if (n.stoppedReason) console.log(`  ⚠ Se frenó: ${n.stoppedReason}`);
+  for (const f of n.failed.slice(0, 5)) console.log(`  ✘ ${f.row.job.company} — ${f.row.job.title}: ${f.error}`);
+  for (const { row } of n.sent) console.log(`  ★ [${row.score.finalScore}] ${row.job.company} — ${row.job.title.slice(0, 70)}`);
+}
+
+/** Telegram para esta corrida: en dry-run imprime sin mandar; sin token/chat id no notifica. */
+function buildNotifier(dryRun: boolean): { notifier: NotifierDeps | null; reason: string | null } {
+  const base = { minScore: env.NOTIFY_MIN_SCORE, maxPerRun: env.MAX_NOTIFICATIONS };
+  if (dryRun) return { notifier: { ...base, send: null }, reason: null };
+  const { send, reason } = telegramFromEnv();
+  return send ? { notifier: { ...base, send }, reason: null } : { notifier: null, reason };
+}
+
+function printSummary(summary: RunSummary, llmSkipReason: string | null, notifySkipReason: string | null) {
   console.log('\n── Resumen por fuente ───────────────────────────');
   console.table(
     Object.entries(summary.sources).map(([source, s]) => ({
@@ -90,6 +113,7 @@ function printSummary(summary: RunSummary, llmSkipReason: string | null) {
 
   printRulesReport(summary.rules, `${summary.rules.evaluated.length} jobs en estado new`);
   printLlmReport(summary.llm, llmSkipReason);
+  printNotifyReport(summary.notify, notifySkipReason);
 }
 
 async function main() {
@@ -150,8 +174,18 @@ async function main() {
 
   const db = createDb();
   await migrateDb(db);
-  const summary = await runScan(db, { dryRun, sources, rules, scorer });
-  printSummary(summary, reason);
+  const { notifier, reason: notifyReason } = buildNotifier(dryRun);
+  if (!notifier) log.warn(`No se va a notificar por Telegram: ${notifyReason}`);
+  const summary = await runScan(db, {
+    dryRun,
+    sources,
+    rules,
+    scorer,
+    llmSkipReason: reason,
+    notifier,
+    monthlyBudgetUsd: env.LLM_BUDGET_USD,
+  });
+  printSummary(summary, reason, notifyReason);
 }
 
 main().catch((err) => {

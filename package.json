@@ -12,6 +12,8 @@
     "verify:companies": "tsx src/cli/verify-companies.ts",
     "rules:sample": "tsx src/cli/rules-sample.ts",
     "top": "tsx src/cli/top.ts",
+    "notify": "tsx src/cli/notify.ts",
+    "telegram:setup": "tsx src/cli/telegram-setup.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/cli/migrate.ts",
     "typecheck": "tsc --noEmit",

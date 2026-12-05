@@ -19,6 +19,7 @@ const EnvSchema = z.object({
   TELEGRAM_BOT_TOKEN: optionalString,
   TELEGRAM_CHAT_ID: optionalString,
   NOTIFY_MIN_SCORE: z.coerce.number().min(0).max(100).default(75),
+  MAX_NOTIFICATIONS: z.coerce.number().int().min(0).default(10),
 
   GMAIL_CREDENTIALS_PATH: z.string().default('./credentials/gmail-client.json'),
   GMAIL_TOKEN_PATH: z.string().default('./credentials/gmail-token.json'),

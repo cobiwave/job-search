@@ -1,9 +1,9 @@
-import { and, desc, eq, gte, inArray, sql } from 'drizzle-orm';
+import { and, desc, eq, gte, inArray, isNull, sql } from 'drizzle-orm';
 import type { RuleResult } from '../pipeline/rules.js';
 import type { Job } from '../domain/job.js';
 import { companyTitleKey, normalizeUrl } from '../pipeline/dedup.js';
 import type { Db } from './client.js';
-import { jobs, llmScores, runs, type JobRow, type JobStatus, type NewJobRow, type SourceRunStats } from './schema.js';
+import { jobs, llmScores, notifications, runs, type JobRow, type JobStatus, type NewJobRow, type SourceRunStats } from './schema.js';
 
 const CHUNK = 400; // límite de variables por statement en SQLite
 
@@ -105,6 +105,7 @@ export async function finishRun(
     newJobs: number;
     passedRules: number;
     llmScored?: number;
+    notified?: number;
     promptTokens?: number;
     completionTokens?: number;
     costUsd?: number;
@@ -185,11 +186,7 @@ export async function topScored(
   db: Db,
   opts: { limit: number; sinceDays?: number; minScore?: number },
 ): Promise<TopRow[]> {
-  const latest = db
-    .select({ jobId: llmScores.jobId, maxId: sql<number>`max(${llmScores.id})`.as('max_id') })
-    .from(llmScores)
-    .groupBy(llmScores.jobId)
-    .as('latest');
+  const latest = latestScores(db);
   // Solo jobs que siguen puntuados: si una regla nueva los rechazó, su puntaje viejo no cuenta.
   const conds = [eq(llmScores.id, latest.maxId), inArray(jobs.status, ['scored', 'notified'])];
   if (opts.minScore !== undefined) conds.push(gte(llmScores.finalScore, opts.minScore));
@@ -204,4 +201,48 @@ export async function topScored(
     .where(and(...conds))
     .orderBy(desc(llmScores.finalScore), desc(llmScores.createdAt))
     .limit(opts.limit);
+}
+
+/** Último puntaje de cada job (subquery reutilizable). */
+function latestScores(db: Db) {
+  return db
+    .select({ jobId: llmScores.jobId, maxId: sql<number>`max(${llmScores.id})`.as('max_id') })
+    .from(llmScores)
+    .groupBy(llmScores.jobId)
+    .as('latest');
+}
+
+/**
+ * Jobs para notificar: en `scored`, con último finalScore >= minScore y sin fila en
+ * `notifications`. Mejor puntaje primero. `limit` undefined = todos.
+ */
+export async function findNotifiable(db: Db, minScore: number, limit?: number): Promise<TopRow[]> {
+  const latest = latestScores(db);
+  const q = db
+    .select({ job: jobs, score: llmScores })
+    .from(llmScores)
+    .innerJoin(latest, eq(latest.jobId, llmScores.jobId))
+    .innerJoin(jobs, eq(jobs.id, llmScores.jobId))
+    .leftJoin(notifications, eq(notifications.jobId, jobs.id))
+    .where(
+      and(
+        eq(llmScores.id, latest.maxId),
+        eq(jobs.status, 'scored'),
+        gte(llmScores.finalScore, minScore),
+        isNull(notifications.id),
+      ),
+    )
+    .orderBy(desc(llmScores.finalScore), desc(llmScores.createdAt));
+  return limit === undefined ? q : q.limit(limit);
+}
+
+/**
+ * Registra el job como notificado y lo pasa a `notified`.
+ * `telegramMessageId` null = marcado como visto sin mandar (`notify --mark-seen`).
+ */
+export async function markNotified(db: Db, jobId: string, telegramMessageId: number | null): Promise<void> {
+  await db.batch([
+    db.insert(notifications).values({ jobId, telegramMessageId }).onConflictDoNothing(),
+    db.update(jobs).set({ status: 'notified' }).where(eq(jobs.id, jobId)),
+  ]);
 }
