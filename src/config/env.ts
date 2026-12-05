@@ -12,7 +12,7 @@ const EnvSchema = z.object({
   LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
 
   OPENAI_API_KEY: optionalString,
-  OPENAI_MODEL: z.string().default('gpt-4o-mini'),
+  OPENAI_MODEL: z.string().default('gpt-4.1-mini'),
   MAX_LLM_JOBS: z.coerce.number().int().min(0).default(30),
   LLM_BUDGET_USD: z.coerce.number().min(0).default(5),
 

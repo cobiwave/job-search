@@ -1,19 +1,32 @@
 import type { Db } from '../db/client.js';
-import { filterNewJobs, finishRun, insertJobs, startRun } from '../db/repo.js';
-import type { NewJobRow, SourceRunStats } from '../db/schema.js';
+import { filterNewJobs, findJobsByStatus, finishRun, insertJobs, saveRuleResults, startRun } from '../db/repo.js';
+import type { JobRow, JobStatus, NewJobRow, SourceRunStats } from '../db/schema.js';
 import type { Job } from '../domain/job.js';
 import { createLogger } from '../lib/logger.js';
 import type { SourceAdapter } from '../sources/types.js';
+import { buildFunnel, type Funnel } from './funnel.js';
+import { evaluateJob, type CompiledRules, type RuleResult } from './rules.js';
+import { scoreQueue, type ScoreQueueSummary, type ScorerDeps } from './score-queue.js';
 
 export interface RunOptions {
   dryRun: boolean;
   sources: SourceAdapter[];
+  rules: CompiledRules;
+  /** null = no se llama al LLM (dry-run o sin OPENAI_API_KEY). */
+  scorer: ScorerDeps | null;
+}
+
+export interface RulesSummary {
+  funnel: Funnel;
+  evaluated: { job: JobRow; result: RuleResult }[];
 }
 
 export interface RunSummary {
   runId: number;
   sources: Record<string, SourceRunStats>;
   newJobs: NewJobRow[];
+  rules: RulesSummary;
+  llm: ScoreQueueSummary | null;
 }
 
 const log = createLogger('run');
@@ -65,8 +78,43 @@ export async function runScan(db: Db, opts: RunOptions): Promise<RunSummary> {
   await insertJobs(db, fresh);
   for (const j of fresh) stats[j.source]!.new++;
 
-  // 3-5. Reglas, LLM y Telegram: próximos pasos.
+  // 3. Reglas: evalúa todo lo que está en `new` (lo recién insertado + lo que haya quedado pendiente).
+  const rules = await applyRules(db, opts.rules, ['new']);
+  const passed = rules.evaluated.filter((e) => e.result.passed).length;
 
-  await finishRun(db, runId, { sources: stats, newJobs: fresh.length });
-  return { runId, sources: stats, newJobs: fresh };
+  // 4. LLM: puntúa la cola `queued` (incluye lo que quedó de corridas anteriores por el tope).
+  const llm = opts.scorer ? await scoreQueue(db, opts.scorer) : null;
+
+  // 5. Telegram: próximo paso.
+
+  await finishRun(db, runId, {
+    sources: stats,
+    newJobs: fresh.length,
+    passedRules: passed,
+    llmScored: llm?.scored.length ?? 0,
+    promptTokens: llm?.promptTokens ?? 0,
+    completionTokens: llm?.completionTokens ?? 0,
+    costUsd: llm?.costUsd ?? 0,
+  });
+  return { runId, sources: stats, newJobs: fresh, rules, llm };
+}
+
+/**
+ * Evalúa las reglas sobre los jobs en `statuses` y guarda el resultado.
+ * `scan --rerun-rules` la usa con new/rejected/queued para recalcular sin volver a fetchear
+ * (los jobs ya puntuados por el LLM o notificados no se tocan).
+ */
+export async function applyRules(db: Db, rules: CompiledRules, statuses: JobStatus[]): Promise<RulesSummary> {
+  const rows = await findJobsByStatus(db, statuses);
+  const evaluated = rows.map((job) => ({ job, result: evaluateJob(job, rules) }));
+  await saveRuleResults(
+    db,
+    evaluated.map((e) => ({ id: e.job.id, result: e.result })),
+  );
+  const funnel = buildFunnel(
+    evaluated.map((e) => ({ source: e.job.source, result: e.result })),
+    rules,
+  );
+  log.info(`Reglas: ${evaluated.filter((e) => e.result.passed).length}/${evaluated.length} pasan`);
+  return { funnel, evaluated };
 }

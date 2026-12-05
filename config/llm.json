@@ -1,0 +1,14 @@
+{
+  "$comment": "Paso 4. El tope de jobs por corrida (MAX_LLM_JOBS) y el presupuesto mensual (LLM_BUDGET_USD) están en .env.",
+  "maxDescriptionChars": 6000,
+  "maxOutputTokens": 600,
+  "concurrency": 4,
+  "temperature": 0.2,
+  "adjustments": {
+    "$comment": "finalScore = score del LLM con estos ajustes determinísticos (auditables en código, no en el prompt).",
+    "notEligibleCap": 20,
+    "timezoneBad": -15,
+    "seniorityJunior": -25,
+    "seniorityMid": -5
+  }
+}

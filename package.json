@@ -10,6 +10,8 @@
   "scripts": {
     "scan": "tsx src/cli/scan.ts",
     "verify:companies": "tsx src/cli/verify-companies.ts",
+    "rules:sample": "tsx src/cli/rules-sample.ts",
+    "top": "tsx src/cli/top.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/cli/migrate.ts",
     "typecheck": "tsc --noEmit",
@@ -22,6 +24,7 @@
     "drizzle-orm": "^0.45.4",
     "fast-xml-parser": "^5.12.1",
     "html-to-text": "^10.0.1",
+    "openai": "^7.71.0",
     "p-limit": "^7.3.3",
     "zod": "^4.6.7"
   },

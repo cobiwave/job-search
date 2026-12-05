@@ -1,6 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { z } from 'zod';
+import { cleanProfile, LlmConfigSchema, PricingSchema, type LlmConfig, type Price } from '../pipeline/llm.js';
+import { compileRules, type CompiledRules } from '../pipeline/rules.js';
 
 const CONFIG_DIR = resolve(process.cwd(), 'config');
 
@@ -69,4 +71,34 @@ export function loadCompanies(): Company[] {
 
 export function loadSourcesConfig(): SourcesConfig {
   return readJson('sources.json', SourcesConfigSchema);
+}
+
+/** Lee y compila config/rules.json (regex ya compiladas, ids validados). */
+export function loadRules(file = 'rules.json'): CompiledRules {
+  const path = resolve(CONFIG_DIR, file);
+  return compileRules(JSON.parse(readFileSync(path, 'utf8')));
+}
+
+export function loadLlmConfig(): LlmConfig {
+  return readJson('llm.json', LlmConfigSchema);
+}
+
+/** Precio del modelo configurado. Sin precio no hay control de costo, así que falla. */
+export function loadPrice(model: string): Price {
+  const pricing = readJson('pricing.json', PricingSchema);
+  const price = pricing[model];
+  if (!price || typeof price === 'string') {
+    const known = Object.keys(pricing).filter((k) => typeof pricing[k] !== 'string');
+    throw new Error(`config/pricing.json no tiene precio para "${model}". Modelos con precio: ${known.join(', ')}`);
+  }
+  return price;
+}
+
+/** profile.md sin los comentarios del template. Falla si falta o si quedaron placeholders `<...>`. */
+export function loadProfile(path = resolve(process.cwd(), 'profile.md')): string {
+  if (!existsSync(path)) throw new Error('Falta profile.md (cp profile.example.md profile.md y completalo).');
+  const profile = cleanProfile(readFileSync(path, 'utf8'));
+  const placeholder = profile.match(/<[^>\n]{2,40}>/);
+  if (placeholder) throw new Error(`profile.md todavía tiene un placeholder sin completar: ${placeholder[0]}`);
+  return profile;
 }

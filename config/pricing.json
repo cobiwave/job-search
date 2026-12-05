@@ -1,0 +1,6 @@
+{
+  "$comment": "USD por 1M de tokens. Verificar en https://openai.com/api/pricing antes de cambiar de modelo. Si OPENAI_MODEL no está acá, el scoring no corre (sin precio no hay control de costo).",
+  "gpt-4o-mini": { "inputPer1M": 0.15, "cachedInputPer1M": 0.075, "outputPer1M": 0.6 },
+  "gpt-4.1-mini": { "inputPer1M": 0.4, "cachedInputPer1M": 0.1, "outputPer1M": 1.6 },
+  "gpt-4.1-nano": { "inputPer1M": 0.1, "cachedInputPer1M": 0.025, "outputPer1M": 0.4 }
+}

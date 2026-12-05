@@ -1,8 +1,9 @@
-import { eq, inArray } from 'drizzle-orm';
+import { and, desc, eq, gte, inArray, sql } from 'drizzle-orm';
+import type { RuleResult } from '../pipeline/rules.js';
 import type { Job } from '../domain/job.js';
 import { companyTitleKey, normalizeUrl } from '../pipeline/dedup.js';
 import type { Db } from './client.js';
-import { jobs, runs, type NewJobRow, type SourceRunStats } from './schema.js';
+import { jobs, llmScores, runs, type JobRow, type JobStatus, type NewJobRow, type SourceRunStats } from './schema.js';
 
 const CHUNK = 400; // límite de variables por statement en SQLite
 
@@ -99,10 +100,108 @@ export async function startRun(db: Db, dryRun: boolean): Promise<number> {
 export async function finishRun(
   db: Db,
   id: number,
-  data: { sources: Record<string, SourceRunStats>; newJobs: number },
+  data: {
+    sources: Record<string, SourceRunStats>;
+    newJobs: number;
+    passedRules: number;
+    llmScored?: number;
+    promptTokens?: number;
+    completionTokens?: number;
+    costUsd?: number;
+  },
 ): Promise<void> {
   await db
     .update(runs)
-    .set({ finishedAt: new Date(), sources: data.sources, newJobs: data.newJobs })
+    .set({ finishedAt: new Date(), ...data })
     .where(eq(runs.id, id));
+}
+
+export async function findJobsByStatus(db: Db, statuses: JobStatus[]): Promise<JobRow[]> {
+  return db.select().from(jobs).where(inArray(jobs.status, statuses));
+}
+
+/** Persiste el resultado de las reglas y mueve el job a `queued` (pasa) o `rejected`. */
+export async function saveRuleResults(db: Db, results: { id: string; result: RuleResult }[]): Promise<void> {
+  const at = new Date();
+  for (const part of chunks(results, 200)) {
+    const stmts = part.map(({ id, result: r }) =>
+      db
+        .update(jobs)
+        .set({
+          status: r.passed ? 'queued' : 'rejected',
+          ruleScore: r.score,
+          passedRules: r.passed,
+          ruleReasons: r.reasons,
+          discardRule: r.discardRule,
+          discardReason: r.discardReason,
+          rulesEvaluatedAt: at,
+        })
+        .where(eq(jobs.id, id)),
+    );
+    const [first, ...rest] = stmts;
+    if (first) await db.batch([first, ...rest]);
+  }
+}
+
+/** Cola del LLM: los de mayor puntaje de reglas primero, y entre iguales los más nuevos. */
+export async function findQueuedForLlm(db: Db, limit: number): Promise<JobRow[]> {
+  return db
+    .select()
+    .from(jobs)
+    .where(eq(jobs.status, 'queued'))
+    .orderBy(desc(jobs.ruleScore), desc(jobs.firstSeenAt))
+    .limit(limit);
+}
+
+export async function countByStatus(db: Db, status: JobStatus): Promise<number> {
+  const [row] = await db.select({ n: sql<number>`count(*)` }).from(jobs).where(eq(jobs.status, status));
+  return row?.n ?? 0;
+}
+
+/** Gasto en LLM desde el día 1 del mes actual (hora local). */
+export async function monthSpendUsd(db: Db, now = new Date()): Promise<number> {
+  const start = new Date(now.getFullYear(), now.getMonth(), 1);
+  const [row] = await db
+    .select({ total: sql<number>`coalesce(sum(${llmScores.costUsd}), 0)` })
+    .from(llmScores)
+    .where(gte(llmScores.createdAt, start));
+  return row?.total ?? 0;
+}
+
+export async function saveLlmScore(db: Db, row: typeof llmScores.$inferInsert): Promise<void> {
+  await db.batch([
+    db.insert(llmScores).values(row),
+    db.update(jobs).set({ status: 'scored' }).where(and(eq(jobs.id, row.jobId), eq(jobs.status, 'queued'))),
+  ]);
+}
+
+export interface TopRow {
+  job: JobRow;
+  score: typeof llmScores.$inferSelect;
+}
+
+/** Jobs puntuados, mejor primero. Si un job se puntuó más de una vez, toma el último puntaje. */
+export async function topScored(
+  db: Db,
+  opts: { limit: number; sinceDays?: number; minScore?: number },
+): Promise<TopRow[]> {
+  const latest = db
+    .select({ jobId: llmScores.jobId, maxId: sql<number>`max(${llmScores.id})`.as('max_id') })
+    .from(llmScores)
+    .groupBy(llmScores.jobId)
+    .as('latest');
+  // Solo jobs que siguen puntuados: si una regla nueva los rechazó, su puntaje viejo no cuenta.
+  const conds = [eq(llmScores.id, latest.maxId), inArray(jobs.status, ['scored', 'notified'])];
+  if (opts.minScore !== undefined) conds.push(gte(llmScores.finalScore, opts.minScore));
+  if (opts.sinceDays !== undefined) {
+    conds.push(gte(llmScores.createdAt, new Date(Date.now() - opts.sinceDays * 86_400_000)));
+  }
+  return db
+    .select({ job: jobs, score: llmScores })
+    .from(llmScores)
+    .innerJoin(latest, eq(latest.jobId, llmScores.jobId))
+    .innerJoin(jobs, eq(jobs.id, llmScores.jobId))
+    .where(and(...conds))
+    .orderBy(desc(llmScores.finalScore), desc(llmScores.createdAt))
+    .limit(opts.limit);
 }

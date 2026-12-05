@@ -31,9 +31,16 @@ export const jobs = sqliteTable(
 
     // Pipeline
     status: text('status', { enum: JOB_STATUSES }).notNull().default('new'),
+    // Reglas (paso 3). Se recalculan con `scan --rerun-rules`.
     ruleScore: integer('rule_score'),
+    passedRules: integer('passed_rules', { mode: 'boolean' }),
+    /** Puntos sumados/restados, p. ej. `+2 senior: "Senior" (title)`. */
     ruleReasons: text('rule_reasons', { mode: 'json' }).$type<string[]>(),
+    /** Id de la regla que lo descartó (title_mismatch, us_only, below_threshold, ...). */
+    discardRule: text('discard_rule'),
+    /** Texto legible del descarte, con lo que matcheó. */
     discardReason: text('discard_reason'),
+    rulesEvaluatedAt: integer('rules_evaluated_at', { mode: 'timestamp_ms' }),
 
     // Futuro dashboard
     userStatus: text('user_status', { enum: USER_STATUSES }),

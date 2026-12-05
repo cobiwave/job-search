@@ -1,0 +1,412 @@
+{
+  "$comment": "Reglas del paso 3. Patrones = regex (sin barras, case-insensitive). Campos: title, location, description, company, companyCountry. En las fuentes de headerSources, 'title' incluye la primera línea del post. Una regla aplica si: coincide remote/sources, matchea algún patrón de 'when' (o no tiene 'when') y NO matchea 'unless'.",
+  "threshold": 6,
+  "titleMatch": {
+    "headerSources": [
+      "hn"
+    ],
+    "patterns": [
+      "front[- ]?end",
+      "\\breact(\\.?js)?\\b",
+      "\\bnext\\.?js\\b",
+      "\\b(javascript|typescript)\\b",
+      "\\bvue(\\.?js)?\\b",
+      "\\bangular\\b",
+      "\\bsvelte\\b",
+      "\\bui (engineer|developer)\\b",
+      "\\bweb (engineer|developer|application developer)\\b",
+      "\\bdesign systems? engineer\\b"
+    ],
+    "generic": {
+      "$comment": "Títulos genéricos (Senior Software Engineer, Full-Stack...) pasan el gate si la descripción menciona React (no React Native). No suman title_frontend.",
+      "enabled": true,
+      "titlePatterns": [
+        "\\b(software|product|full[- ]?stack|application|web) (engineer|developer)\\b|\\bsoftware development engineer\\b|\\b(senior|sr\\.?|staff|principal|lead) engineer\\b|\\bfull[- ]?stack\\b|\\bdesarrollador|\\bingenier[oa](\\(a\\))? de software\\b"
+      ],
+      "descriptionPatterns": [
+        "\\breact(\\.?js)?\\b(?! native)"
+      ]
+    }
+  },
+  "hardDiscards": [
+    {
+      "id": "junior",
+      "label": "Seniority junior / intern",
+      "excludeSources": [
+        "hn"
+      ],
+      "when": {
+        "title": [
+          "\\b(junior|jr\\.?|intern|internship|trainee|new grad(uate)?|entry[- ]level|graduate|pasante|practicante|aprendiz)\\b"
+        ]
+      }
+    },
+    {
+      "id": "not_ic",
+      "label": "Rol de management",
+      "excludeSources": [
+        "hn"
+      ],
+      "when": {
+        "title": [
+          "\\b(engineering|product|program|project|delivery|account|general) manager\\b|\\bmanager,|\\bdirector\\b|\\bhead of\\b|\\bvp\\b|\\bvice president\\b"
+        ]
+      }
+    },
+    {
+      "id": "onsite",
+      "label": "Presencial",
+      "remote": [
+        "onsite"
+      ]
+    },
+    {
+      "id": "hybrid",
+      "label": "Híbrido",
+      "remote": [
+        "hybrid"
+      ],
+      "unless": {
+        "location": [
+          "\\bremote\\b|\\bremoto\\b"
+        ]
+      }
+    },
+    {
+      "id": "us_only",
+      "label": "Solo US",
+      "when": {
+        "title": [
+          "\\b(us|usa|u\\.s\\.)[- ]only\\b"
+        ],
+        "location": [
+          "\\b(us|usa|u\\.s\\.a?\\.?|united states)[- ]?(only|based)\\b",
+          "^\\s*(remote\\s*[-–:,(/]?\\s*)?(us|usa|u\\.s\\.a?\\.?|united states( of america)?)\\s*\\)?\\s*$",
+          "\\bremote\\s*[-–(]\\s*(us|usa|united states)\\b\\)?(?!\\s*(,|/|or|and|&|\\+)\\s*\\w)"
+        ],
+        "description": [
+          "\\b(role|position|job|opening|hiring|open to|candidates|applicants|remote)\\b[^.()]{0,40}\\b(us|usa|u\\.s\\.)[- ]only\\b",
+          "\\bmust (be )?(currently )?(based|located|reside|residing|live|living) in the (us|u\\.s\\.|usa|united states)\\b",
+          "\\bonly (open to|hire|hiring|accepting|consider(ing)?) (candidates|applicants|people)? ?(based |located |residing )?in the (us|u\\.s\\.|usa|united states)\\b",
+          "\\b(u\\.s\\.|us) (citizenship|citizens?) (is )?(required|only)\\b",
+          "\\bmust be (a )?(u\\.s\\.|us) citizens?\\b",
+          "\\bonly hire u\\.?s\\.? persons\\b",
+          "\\b(active|current) (secret|top secret|ts/sci|security) clearance\\b",
+          "\\b(live|work|located|based)( and work)? (from )?anywhere (in|within) the (u\\.?s\\.?a?|united states)\\b",
+          "\\bremote (with)?in (the )?(u\\.?s\\.?a?|united states)( or canada)?\\b",
+          "\\bremote (with)?in (canada or (the )?)(u\\.?s\\.?a?|united states)\\b"
+        ]
+      }
+    },
+    {
+      "id": "region_only",
+      "label": "Solo otra región (EMEA / Europa / UK / Canadá / Asia)",
+      "when": {
+        "title": [
+          "\\b(emea|europe|eu|uk|canada|apac|asia|india)[- ]only\\b"
+        ],
+        "location": [
+          "\\b(emea|europe|eu|uk|canada|apac|asia|india|australia)[- ]?(only|based)\\b",
+          "^\\s*remote\\s*[-–(]\\s*(canada|uk|united kingdom|europe|emea|eu|germany|india|apac)\\)?\\s*$"
+        ],
+        "description": [
+          "\\bmust (be )?(currently )?(based|located|reside|residing|live|living) in (europe|the eu|the uk|the united kingdom|canada|emea)\\b",
+          "\\b(role|position|job|opening|hiring|open to|candidates|applicants|remote)\\b[^.()]{0,40}\\b(emea|europe|eu|uk)[- ]only\\b"
+        ]
+      },
+      "unless": {
+        "location": [
+          "\\b(latam|latin america|south america|americas|amer|argentina)\\b"
+        ]
+      }
+    },
+    {
+      "id": "gob_remote_local",
+      "label": "Get on Board remote_local sin Argentina/LATAM",
+      "sources": [
+        "getonboard"
+      ],
+      "when": {
+        "location": [
+          "remote \\(local only\\)"
+        ]
+      },
+      "unless": {
+        "location": [
+          "\\b(argentina|latam|latin america|latinoam[eé]rica|am[eé]rica latina)\\b"
+        ],
+        "description": [
+          "\\b(argentina|latam|latin america|latinoam[eé]rica|am[eé]rica latina)\\b"
+        ]
+      }
+    },
+    {
+      "id": "unknown_no_remote",
+      "label": "Modalidad desconocida sin señal de remoto",
+      "remote": [
+        "unknown"
+      ],
+      "unless": {
+        "location": [
+          "\\b(remote|remoto|latam|latin america|argentina|americas|worldwide|anywhere)\\b"
+        ],
+        "description": [
+          "\\b(remote|remoto|latam|latin america|argentina|americas|worldwide|anywhere)\\b"
+        ]
+      }
+    }
+  ],
+  "scoring": [
+    {
+      "id": "title_frontend",
+      "label": "Título frontend",
+      "weight": 3,
+      "when": {
+        "title": [
+          "front[- ]?end|\\bui engineer\\b|\\bdesign systems?\\b"
+        ]
+      }
+    },
+    {
+      "id": "senior",
+      "label": "Senior / Staff / Lead",
+      "weight": 2,
+      "when": {
+        "title": [
+          "\\b(senior|sr\\.?|staff|lead|principal)\\b"
+        ]
+      },
+      "unless": {
+        "title": [
+          "semi[- ]?senior|\\bssr\\b"
+        ]
+      }
+    },
+    {
+      "id": "semi_senior",
+      "label": "Semi senior",
+      "weight": 0,
+      "when": {
+        "title": [
+          "semi[- ]?senior|\\bssr\\b"
+        ]
+      }
+    },
+    {
+      "id": "mid_level",
+      "label": "Mid level",
+      "weight": -1,
+      "when": {
+        "title": [
+          "\\bmid[- ]?level\\b|\\bmid\\b|\\bmiddle\\b|\\bintermediate\\b|\\b(ii|ic[12]|l[1-3])\\b"
+        ]
+      }
+    },
+    {
+      "id": "react",
+      "label": "React",
+      "weight": 2,
+      "when": {
+        "title": [
+          "\\breact(\\.?js)?\\b(?! native)"
+        ],
+        "description": [
+          "\\breact(\\.?js)?\\b(?! native)"
+        ]
+      }
+    },
+    {
+      "id": "typescript",
+      "label": "TypeScript",
+      "weight": 1,
+      "when": {
+        "title": [
+          "\\btypescript\\b"
+        ],
+        "description": [
+          "\\btypescript\\b"
+        ]
+      }
+    },
+    {
+      "id": "nextjs",
+      "label": "Next.js",
+      "weight": 1,
+      "when": {
+        "title": [
+          "\\bnext\\.?js\\b"
+        ],
+        "description": [
+          "\\bnext\\.?js\\b"
+        ]
+      }
+    },
+    {
+      "id": "location_latam",
+      "label": "LATAM / Argentina",
+      "weight": 3,
+      "when": {
+        "title": [
+          "\\b(latam|latin america|argentina)\\b"
+        ],
+        "location": [
+          "\\b(latam|latin america|south america|latinoam[eé]rica|am[eé]rica latina|argentina)\\b"
+        ],
+        "description": [
+          "\\b(latam|latin america|south america|latinoam[eé]rica|am[eé]rica latina|argentina)\\b"
+        ]
+      }
+    },
+    {
+      "id": "location_global",
+      "label": "Americas / worldwide / anywhere",
+      "weight": 2,
+      "when": {
+        "location": [
+          "\\b(americas|amer|worldwide|anywhere|global)\\b"
+        ],
+        "description": [
+          "anywhere in the world|(work|hire|hiring|remote) (from )?anywhere|remote[- ]worldwide|fully distributed|\\bamericas\\b"
+        ]
+      }
+    },
+    {
+      "id": "contractor_eor",
+      "label": "Contractor / EOR",
+      "weight": 1,
+      "when": {
+        "description": [
+          "\\b(deel|remote\\.com|ontop|oyster hr|contractor|freelance)\\b"
+        ]
+      }
+    },
+    {
+      "id": "timezone",
+      "label": "Zona horaria compatible",
+      "weight": 1,
+      "when": {
+        "location": [
+          "\\b(est|edt|eastern time|americas time ?zones?)\\b|utc ?[-−] ?[3-5]\\b"
+        ],
+        "description": [
+          "\\b(est|edt|eastern time|americas time ?zones?|us east coast)\\b|utc ?[-−] ?[3-5]\\b|gmt ?[-−] ?[3-5]\\b|(time ?zone|hours?) overlap"
+        ]
+      }
+    },
+    {
+      "id": "company_country",
+      "label": "Empresa de AR / LATAM / USA / Canadá",
+      "weight": 1,
+      "when": {
+        "companyCountry": [
+          "^(argentina|mexico|méxico|brazil|brasil|chile|colombia|uruguay|peru|perú|usa|united states|canada|canadá)$"
+        ]
+      }
+    },
+    {
+      "id": "gob_fully_remote",
+      "label": "Get on Board fully remote (sin restricción de país)",
+      "weight": 2,
+      "sources": [
+        "getonboard"
+      ],
+      "remote": [
+        "remote"
+      ],
+      "unless": {
+        "location": [
+          "remote \\(local only\\)"
+        ]
+      }
+    },
+    {
+      "id": "title_non_frontend_area",
+      "label": "Área no-frontend en el título (backend, data, infra, QA...)",
+      "weight": -3,
+      "when": {
+        "title": [
+          "\\b(backend|back-end|data|ml|machine learning|infra(structure)?|platform|sre|devops|security|qa|query|storage|control plane|mobile qa)\\b"
+        ]
+      },
+      "unless": {
+        "title": [
+          "front[- ]?end|\\breact\\b|full[- ]?stack|\\bui\\b"
+        ]
+      },
+      "excludeSources": [
+        "hn"
+      ]
+    },
+    {
+      "id": "backend_leaning",
+      "label": "Full-stack inclinado a backend",
+      "weight": -2,
+      "when": {
+        "title": [
+          "back[- ]?end[- ](focused|leaning|heavy)|\\d+% back[- ]?end"
+        ]
+      }
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile / React Native",
+      "weight": -2,
+      "when": {
+        "title": [
+          "react native|\\bmobile\\b|\\bios\\b|\\bandroid\\b|\\bflutter\\b"
+        ]
+      },
+      "excludeSources": [
+        "hn"
+      ]
+    },
+    {
+      "id": "other_stack",
+      "label": "Stack principal no-React (Angular, Vue, .NET, PHP, WordPress)",
+      "weight": -2,
+      "when": {
+        "title": [
+          "\\b(angular|vue|svelte|wordpress|php|laravel|aem)\\b|\\.net\\b|\\bc#"
+        ]
+      },
+      "unless": {
+        "title": [
+          "\\breact\\b"
+        ]
+      }
+    },
+    {
+      "id": "location_restricted",
+      "label": "Ubicación fuera de LATAM",
+      "weight": -3,
+      "when": {
+        "location": [
+          "\\b(united states|usa|us|u\\.s\\.|new york|nyc|san francisco|sf|seattle|california|texas|boston|chicago|austin|canada|toronto|vancouver|montreal|london|united kingdom|uk|europe|eu|emea|germany|ireland|spain|barcelona|madrid|sweden|france|paris|netherlands|amsterdam|poland|portugal|greece|india|singapore|australia|israel|japan|asia|apac)\\b"
+        ]
+      },
+      "unless": {
+        "location": [
+          "\\b(latam|latin america|south america|americas|amer|argentina|worldwide|anywhere|global)\\b"
+        ]
+      }
+    },
+    {
+      "id": "location_other_latam_country",
+      "label": "Remoto atado a otro país de LATAM",
+      "weight": -3,
+      "when": {
+        "location": [
+          "\\b(mexico|méxico|mexico city|cdmx|brazil|brasil|são paulo|sao paulo|colombia|bogot[aá]|medell[ií]n|chile|santiago|peru|perú|lima|uruguay|montevideo|costa rica|dominican republic|santo domingo|guatemala|ecuador)\\b"
+        ],
+        "title": [
+          "\\b(mexico|brazil|colombia|chile|peru|uruguay|costa rica|dominican republic)\\s*/\\s*remote\\b"
+        ]
+      },
+      "unless": {
+        "location": [
+          "\\b(argentina|latam|latin america|south america|americas|amer|worldwide|anywhere|global)\\b"
+        ]
+      }
+    }
+  ]
+}
