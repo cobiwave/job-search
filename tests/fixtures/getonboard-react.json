@@ -1,0 +1,369 @@
+{
+  "data": [
+    {
+      "id": "senior-full-stack-engineer-latam-hispanos-comunidad-remote",
+      "type": "job",
+      "attributes": {
+        "title": "Senior Full-Stack Engineer (LATAM)",
+        "description_headline": "What we’re looking for",
+        "description": "<p>We need a senior engineer who has personally operated a live application—someone who understands what it means to ship safely, monitor outcomes, and verify changes with real users.</p><p>Key requirements:</p><ul><li><b>Production ownership:</b> you’ve managed production releases and verified changes with users, not just in development environments.</li><li><b>PostgreSQL depth:</b> strong PostgreSQL skills are essential; experience with <b>Supabase</b> is ideal.</li><li><b>Full-stack experience:</b> practical experience with <b>React</b> for front-end work and a robust back-end stack.</li><li><b>Platform skills:</b> hands-on experience with <b>GitHub</b> workflows (branching, pull requests",
+        "projects": "At Hispanos Comunidad, we’re building and supporting internal tools that help our teams operate more effectively. We’re looking for a senior full-stack engineer based in Latin America to take long-term technical ownership of Órbita, an existing internal business application. This is a production-focused role: the product is already live, and our goal is to keep it reliable while improving it safely. You’ll partner closely with our leadership and staff in Spanish, help confirm what’s currently deployed, and guide changes through review, releases, and validation so that the application remains dependable for day-to-day operations.",
+        "functions_headline": "What you’ll do",
+        "functions": "<ul><li>Take technical ownership of Órbita as a live, production business application.</li><li>Partner directly with leadership and internal stakeholders in Spanish; ensure requirements and outcomes are clear end-to-end.</li><li>Audit the current system: confirm what is live, identify release and operational risks, and document the current state.</li><li>Resolve release blockers and drive approved changes into production with a safe release process.</li><li>Build and maintain features across the full stack, including the front end (e.g., React) and back end/services.</li><li>Manage production releases: prepare deployments, verify changes, coordinate testing, and validate with users.</li><li>",
+        "benefits_headline": "Benefits",
+        "benefits": "<p>We offer the opportunity for long-term technical ownership of a live internal application, direct collaboration with leadership and staff in Spanish, and a clear production mandate focused on reliability and safe releases. You’ll also have a defined collaboration window with U.S. Eastern business hours (at least five hours overlap).</p>",
+        "desirable_headline": "Nice to have",
+        "desirable": "<ul><li>Experience working with internal business applications and understanding operational workflows.</li><li>Prior experience improving existing legacy systems (learning current state quickly and stabilizing releases).</li><li>Comfort taking on incident-like troubleshooting when a release blocker surfaces.</li><li>Familiarity with observability practices (logs/metrics/traces) to support faster verification after changes.</li><li>Experience with role-based access controls and auditing patterns.</li></ul>",
+        "remote": true,
+        "remote_modality": "fully_remote",
+        "remote_zone": null,
+        "countries": [
+          "Remote"
+        ],
+        "lang": "es",
+        "category_name": "Programming",
+        "perks": [
+          "remote_full",
+          "flexible_hours",
+          "informal_dresscode",
+          "vacation_over_legal"
+        ],
+        "min_salary": 1050,
+        "max_salary": 1500,
+        "published_at": 1796399689,
+        "response_time_in_days": {
+          "min": null,
+          "max": null
+        },
+        "applications_count": 156,
+        "location_regions": {
+          "data": []
+        },
+        "location_tenants": {
+          "data": []
+        },
+        "location_cities": {
+          "data": []
+        },
+        "modality": {
+          "data": {
+            "id": 1,
+            "type": "modality"
+          }
+        },
+        "seniority": {
+          "data": {
+            "id": 4,
+            "type": "seniority"
+          }
+        },
+        "tags": {
+          "data": [
+            {
+              "id": 51,
+              "type": "tag"
+            },
+            {
+              "id": 123,
+              "type": "tag"
+            },
+            {
+              "id": 225,
+              "type": "tag"
+            },
+            {
+              "id": 743,
+              "type": "tag"
+            },
+            {
+              "id": 1574,
+              "type": "tag"
+            },
+            {
+              "id": 6767,
+              "type": "tag"
+            },
+            {
+              "id": 42116,
+              "type": "tag"
+            }
+          ]
+        },
+        "company": {
+          "data": {
+            "id": "hispanos-comunidad",
+            "type": "company",
+            "attributes": {
+              "name": "Hispanos Comunidad",
+              "web": "http://www.hispanoscomunidad.com",
+              "twitter": null,
+              "github": null,
+              "facebook": null,
+              "angellist": null,
+              "country": "US",
+              "response_time_in_days": {
+                "min": null,
+                "max": null
+              },
+              "logo": "https://getonbrd-prod.s3.amazonaws.com/uploads/users/logo/21438/MAIN_CORPORATE_LOGO_HC.png"
+            }
+          }
+        }
+      },
+      "links": {
+        "public_url": "https://www.getonbrd.com/jobs/senior-full-stack-engineer-latam-hispanos-comunidad-remote"
+      }
+    },
+    {
+      "id": "desarrollador-full-stack-senior-factor-it-santiago-5886",
+      "type": "job",
+      "attributes": {
+        "title": "Desarrollador Full-Stack Senior",
+        "description_headline": "Requisitos del perfil",
+        "description": "<ul><li>Experiencia sólida y comprobable como Desarrollador/a Full Stack Senior, construyendo y manteniendo aplicaciones en ambientes productivos.</li><li>Dominio de TypeScript y experiencia en desarrollo frontend con React y Angular.</li><li>Experiencia en desarrollo backend con NestJS, Java (Spring Boot) y/o Python.</li><li>Conocimiento sólido de HTML5, CSS3, consumo de APIs REST y manejo de estado.</li><li>Experiencia práctica desplegando e integrando soluciones en entornos cloud, idealmente Google Cloud Platform (GCP).</li><li>Conocimiento y experiencia trabajando con Cloud Run, Pub/Sub y Cloud Storage.</li><li>Experiencia en consumo y exposición de APIs mediante Apigee.</li><li>Manejo a",
+        "projects": "<p>Buscamos un/a <strong>Desarrollador/a Full Stack Senior</strong> para integrarse a un proyecto tecnológico, participando en el diseño, desarrollo e implementación de soluciones de software de extremo a extremo.</p><p>La persona será responsable de construir aplicaciones robustas y escalables, integrando interfaces modernas con servicios backend y componentes desplegados en Google Cloud Platform (GCP), siguiendo los lineamientos de arquitectura y estándares de calidad definidos por el equipo técnico.</p>",
+        "functions_headline": "Principales responsabilidades",
+        "functions": "<p>Diseñar, desarrollar e implementar funcionalidades end-to-end, abarcando frontend, backend, lógica de negocio, mensajería asíncrona y persistencia de datos.</p><p>Desarrollar interfaces modernas utilizando React y Angular, asegurando una adecuada experiencia de usuario y rendimiento.</p><p>Construir e integrar microservicios y APIs utilizando tecnologías como NestJS, Java con Spring Boot y/o Python.</p><p>Implementar e integrar servicios en Google Cloud Platform (GCP), utilizando Cloud Run, Pub/Sub y Cloud Storage.</p><p>Consumir y exponer APIs mediante Apigee.</p><p>Aplicar buenas prácticas de desarrollo, asegurando código limpio, mantenible, escalable y debidamente documentado.</p><p>Im",
+        "benefits_headline": "¿Qué ofrecemos?",
+        "benefits": "<ul><li>Participación en un proyecto tecnológico desafiante.</li><li>Trabajo con tecnologías modernas y servicios cloud.</li><li>Integración a un equipo técnico especializado.</li><li>Modalidad de trabajo híbrida en Santiago de Chile.</li></ul>",
+        "desirable_headline": "Competencias valoradas",
+        "desirable": "<ul><li>Pensamiento analítico y orientación a la resolución de problemas.</li><li>Autonomía y capacidad de toma de decisiones técnicas.</li><li>Orientación a la calidad y buenas prácticas de desarrollo.</li><li>Trabajo colaborativo y comunicación efectiva.</li><li>Capacidad para trabajar en equipos multidisciplinarios y adaptarse a lineamientos arquitectónicos establecidos.</li></ul>",
+        "remote": false,
+        "remote_modality": "hybrid",
+        "remote_zone": null,
+        "countries": [
+          "Chile"
+        ],
+        "lang": "es",
+        "category_name": "Programming",
+        "perks": [],
+        "min_salary": null,
+        "max_salary": null,
+        "published_at": 1796332575,
+        "response_time_in_days": {
+          "min": null,
+          "max": null
+        },
+        "applications_count": 30,
+        "location_regions": {
+          "data": []
+        },
+        "location_tenants": {
+          "data": []
+        },
+        "location_cities": {
+          "data": [
+            {
+              "id": 1,
+              "type": "location_city"
+            }
+          ]
+        },
+        "modality": {
+          "data": {
+            "id": 1,
+            "type": "modality"
+          }
+        },
+        "seniority": {
+          "data": {
+            "id": 4,
+            "type": "seniority"
+          }
+        },
+        "tags": {
+          "data": [
+            {
+              "id": 104,
+              "type": "tag"
+            },
+            {
+              "id": 123,
+              "type": "tag"
+            },
+            {
+              "id": 259,
+              "type": "tag"
+            },
+            {
+              "id": 355,
+              "type": "tag"
+            },
+            {
+              "id": 526,
+              "type": "tag"
+            },
+            {
+              "id": 587,
+              "type": "tag"
+            },
+            {
+              "id": 828,
+              "type": "tag"
+            },
+            {
+              "id": 1549,
+              "type": "tag"
+            },
+            {
+              "id": 36809,
+              "type": "tag"
+            }
+          ]
+        },
+        "company": {
+          "data": {
+            "id": "factor-it-y-compania-sac",
+            "type": "company",
+            "attributes": {
+              "name": "Factor IT",
+              "web": "http://www.factorit.com",
+              "twitter": "",
+              "github": "",
+              "facebook": "",
+              "angellist": "",
+              "country": "CL",
+              "response_time_in_days": {
+                "min": 8,
+                "max": 20
+              },
+              "logo": "https://getonbrd-prod.s3.amazonaws.com/uploads/users/logo/15558/Isotipo_a_color_GRANDE.png"
+            }
+          }
+        }
+      },
+      "links": {
+        "public_url": "https://www.getonbrd.com/jobs/desarrollador-full-stack-senior-factor-it-santiago-5886"
+      }
+    },
+    {
+      "id": "desarrollador-a-full-stack-semi-senior-factor-it-santiago",
+      "type": "job",
+      "attributes": {
+        "title": "Desarrollador/a Full-Stack Semi Senior",
+        "description_headline": "Requisitos",
+        "description": "<ul><li>Al menos 3 años de experiencia desarrollando APIs y aplicaciones web corporativas.</li><li>Experiencia con NestJS.</li><li>PostgreSQL: modelado, migraciones y transacciones.</li><li>React + TypeScript (Vite): consumo de APIs, formularios y manejo de estados de UI.</li><li>Microservicios desplegados en GCP (GKE y/o Cloud Run).</li><li>Git (GitLab), CI básico y manejo de ambientes DEV, QA y PROD.</li><li>Buenas prácticas: manejo de errores (4xx de dominio), logs sin datos personales sensibles y auditoría de quién hizo qué y cuándo.</li><li>Python.</li></ul><h3>Habilidades blandas</h3><ul><li>Experiencia trabajando en células ágiles: sprints de 2 semanas, refinamiento y demos.</li><li>C",
+        "projects": "<p>En FactorIT somos una consultora tecnológica especializada en Data &amp; Analytics y transformación digital, con presencia en Latinoamérica. Buscamos un/a Desarrollador/a Full Stack Semi Senior para sumarse a un proyecto de un importante cliente en Chile, trabajando en una célula ágil.</p><p>Participación en un proyecto de transformación digital con tecnologías actuales (NestJS, React y GCP). Trabajo en un equipo ágil y colaborativo.</p>",
+        "functions_headline": "Funciones del cargo",
+        "functions": "<ul><li>Implementar servicios backend en NestJS.</li><li>Modelar y mantener bases de datos PostgreSQL.</li><li>Construir y ajustar el frontend en React.</li><li>Desplegar soluciones en Google Cloud Platform (GCP).</li></ul>",
+        "benefits_headline": "Ofrecemos",
+        "benefits": "<ul><li>Modalidad híbrida en Santiago.</li><li>Participación en un proyecto de transformación digital con tecnologías actuales (NestJS, React y GCP).</li><li>Trabajo en un equipo ágil y colaborativo.</li></ul>",
+        "desirable_headline": "",
+        "desirable": "",
+        "remote": false,
+        "remote_modality": "hybrid",
+        "remote_zone": null,
+        "countries": [
+          "Chile"
+        ],
+        "lang": "lang_not_specified",
+        "category_name": "Programming",
+        "perks": [
+          "computer_provided"
+        ],
+        "min_salary": null,
+        "max_salary": null,
+        "published_at": 1796316465,
+        "response_time_in_days": {
+          "min": null,
+          "max": null
+        },
+        "applications_count": 41,
+        "location_regions": {
+          "data": []
+        },
+        "location_tenants": {
+          "data": []
+        },
+        "location_cities": {
+          "data": [
+            {
+              "id": 1,
+              "type": "location_city"
+            }
+          ]
+        },
+        "modality": {
+          "data": {
+            "id": 1,
+            "type": "modality"
+          }
+        },
+        "seniority": {
+          "data": {
+            "id": 3,
+            "type": "seniority"
+          }
+        },
+        "tags": {
+          "data": [
+            {
+              "id": 18,
+              "type": "tag"
+            },
+            {
+              "id": 51,
+              "type": "tag"
+            },
+            {
+              "id": 53,
+              "type": "tag"
+            },
+            {
+              "id": 123,
+              "type": "tag"
+            },
+            {
+              "id": 156,
+              "type": "tag"
+            },
+            {
+              "id": 259,
+              "type": "tag"
+            },
+            {
+              "id": 355,
+              "type": "tag"
+            },
+            {
+              "id": 422,
+              "type": "tag"
+            },
+            {
+              "id": 828,
+              "type": "tag"
+            }
+          ]
+        },
+        "company": {
+          "data": {
+            "id": "factor-it-y-compania-sac",
+            "type": "company",
+            "attributes": {
+              "name": "Factor IT",
+              "web": "http://www.factorit.com",
+              "twitter": "",
+              "github": "",
+              "facebook": "",
+              "angellist": "",
+              "country": "CL",
+              "response_time_in_days": {
+                "min": 8,
+                "max": 20
+              },
+              "logo": "https://getonbrd-prod.s3.amazonaws.com/uploads/users/logo/15558/Isotipo_a_color_GRANDE.png"
+            }
+          }
+        }
+      },
+      "links": {
+        "public_url": "https://www.getonbrd.com/jobs/desarrollador-a-full-stack-semi-senior-factor-it-santiago"
+      }
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "per_page": 3,
+    "total_pages": 31
+  }
+}

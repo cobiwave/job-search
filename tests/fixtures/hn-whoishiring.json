@@ -1,0 +1,69 @@
+{
+  "id": 50716606,
+  "title": "Ask HN: Who is hiring? (December 2026)",
+  "created_at": "2026-12-01T16:01:40.000Z",
+  "created_at_i": 1796140900,
+  "author": "whoishiring",
+  "children": [
+    {
+      "author": "shepherd-eng",
+      "children": [],
+      "created_at": "2026-12-01T16:02:49.000Z",
+      "created_at_i": 1796140969,
+      "id": 50716634,
+      "options": [],
+      "parent_id": 50716606,
+      "points": null,
+      "story_id": 50716606,
+      "text": "Shepherd (Series B) | ONSITE | San Francisco, CA &amp; New York City, NY<p>At Shepherd, we&#x27;re pursuing the most ambitious technical vision in commercial insurance: fully autonomous underwriting. Shepherd is an AI-native commercial insurance platform transforming how high-hazard industries get covered.<p>The infrastructure behind the AI boom (data centers, semiconductor fabs, renewable energy assets) has to be built and insured, but traditional carriers weren&#x27;t built for this speed. We built Shepherd to solve that.<p>We announced our $42M Series B earlier this year! That brings our total funding to over $60M — led by Intact Private Capital, the investment arm of one of the largest insurers in the world. Intact is not only our lead investor but also a carrier partner, a testament to the confidence the incumbent industry has in what we&#x27;re building.<p>We’re looking for product-minded, high ownership engineers to join our team! The Engineering team is HQ’d in SF, but we’re growing in NYC now too!<p>We’re hiring for 4 Senior SWEs, 1 MLE and 1 PM in SF, and 1 Staff SWE in NYC. Engineers own projects end-to-end so full stack ability is expected.<p>Check out our open roles here: <a href=\"https:&#x2F;&#x2F;shepherdinsurance.com&#x2F;careers\">https:&#x2F;&#x2F;shepherdinsurance.com&#x2F;careers</a> Our stack includes: Typescript, React, Next.js, GraphQL w&#x2F; Apollo, Node.js, Postgres &amp; Redis – If you have experience building AI agents or multi-step reasoning systems, we’d love to hear from you.<p>* In the form, be sure to mention that you heard about this opportunity via Hacker News. If you want to read more about our team and culture, check out our blog: <a href=\"https:&#x2F;&#x2F;shepherdinsurance.com&#x2F;blog\">https:&#x2F;&#x2F;shepherdinsurance.com&#x2F;blog</a>",
+      "title": null,
+      "type": "comment",
+      "url": null
+    },
+    {
+      "author": "_xgw",
+      "children": [],
+      "created_at": "2026-12-01T16:02:56.000Z",
+      "created_at_i": 1796140976,
+      "id": 50716639,
+      "options": [],
+      "parent_id": 50716606,
+      "points": null,
+      "story_id": 50716606,
+      "text": "Coveo | Multiple roles | Canada, US | Full-time | Hybrid&#x2F;Remote<p>At Coveo, we build AI-powered systems that bring hyper-personalization to every enterprise experience, whether it&#x27;s e-commerce, customer service, or internal workplace tools. Our platform helps users find what they need, when they need it.<p>We&#x27;re hiring for engineering roles:<p>Senior Applied Scientist (NLP) | Montreal or Quebec City | Hybrid\nDesign, evaluate and ship language-based AI at the intersection of RAG, information retrieval, semantic search, question answering and agentic systems. 4+ years applying NLP to production systems, strong Python (HuggingFace, Pandas&#x2F;Polars, MLFlow), and experience evaluating LLM-based systems.\n<a href=\"https:&#x2F;&#x2F;grnh.se&#x2F;288mdz8m2us\" rel=\"nofollow\">https:&#x2F;&#x2F;grnh.se&#x2F;288mdz8m2us</a><p>Senior Staff Software Developer, Data Platform | Montreal | Hybrid\nSet the technical direction for 2 to 3 teams (15 to 20 developers) building the data foundation behind our data-driven and ML-driven features. Deep experience designing and evolving complex, distributed, data-intensive systems, and a platform-as-a-product mindset.\n<a href=\"https:&#x2F;&#x2F;grnh.se&#x2F;0zec2qa62us\" rel=\"nofollow\">https:&#x2F;&#x2F;grnh.se&#x2F;0zec2qa62us</a><p>Forward Deployed Engineer | Canada or US | Remote or Hybrid\nWork directly with customers to turn ambitious use cases into working prototypes across APIs, data pipelines, and front-end&#x2F;back-end systems. 7+ years of hands-on software engineering or system integration experience.\n<a href=\"https:&#x2F;&#x2F;grnh.se&#x2F;gkraf1082us\" rel=\"nofollow\">https:&#x2F;&#x2F;grnh.se&#x2F;gkraf1082us</a> (Canada), <a href=\"https:&#x2F;&#x2F;grnh.se&#x2F;fek1cizs2us\" rel=\"nofollow\">https:&#x2F;&#x2F;grnh.se&#x2F;fek1cizs2us</a> (US)<p>We offer competitive salaries, top-tier equipment, great offices, and a team that genuinely values your input.",
+      "title": null,
+      "type": "comment",
+      "url": null
+    },
+    {
+      "author": "Affitor",
+      "children": [],
+      "created_at": "2026-12-01T16:12:02.000Z",
+      "created_at_i": 1796141522,
+      "id": 50716810,
+      "options": [],
+      "parent_id": 50716606,
+      "points": null,
+      "story_id": 50716606,
+      "text": "Affitor | Software Engineer Intern | San Francisco Bay Area | ONSITE (hybrid: remote most of the week, in person weekly) | INTERNS | <a href=\"https:&#x2F;&#x2F;affitor.com&#x2F;careers&#x2F;engineer-intern?utm_source=hn\" rel=\"nofollow\">https:&#x2F;&#x2F;affitor.com&#x2F;careers&#x2F;engineer-intern?utm_source=hn</a><p>Affitor is the AI-native affiliate network: AI and software companies grow through partners, from affiliates and creators to AI agents. We earn a share only after their partners bring revenue. Tracking accuracy is the core of the product, because a sale we miss is income a partner never receives.<p>What you&#x27;ll work on, shipping real production code with the founder:<p>- Tracking: count every click, lead, sale and refund exactly once, and write the tests that prove it.\n- Payments: brand invoices, partner commissions and payouts worldwide, right to the cent.\n- MCP and integrations: the tools AI agents use to work with Affitor, plus our SDK, CLI and docs.\n- Small PRs that go to production after review, with AI coding agents doing much of the typing and you checking every line.<p>Who: students and recent grads in the Bay Area who use AI coding agents every day and can show a bug they caught in code an agent wrote. Part-time during the school year (up to 20 h&#x2F;week), full-time in summer. OPT&#x2F;CPT accepted<p>Stack: TypeScript, Node.js, Next.js, Strapi 5, PostgreSQL, Stripe.<p>Apply: <a href=\"https:&#x2F;&#x2F;affitor.com&#x2F;careers&#x2F;engineer-intern?utm_source=hn\" rel=\"nofollow\">https:&#x2F;&#x2F;affitor.com&#x2F;careers&#x2F;engineer-intern?utm_source=hn</a> (or careers@affitor.com). We reply within 5 business days",
+      "title": null,
+      "type": "comment",
+      "url": null
+    },
+    {
+      "author": "melissam_rec",
+      "children": [],
+      "created_at": "2026-12-01T16:16:57.000Z",
+      "created_at_i": 1796141817,
+      "id": 50716888,
+      "options": [],
+      "parent_id": 50716606,
+      "points": null,
+      "story_id": 50716606,
+      "text": "Starbridge | Multiple roles | NYC | Full-time | <a href=\"https:&#x2F;&#x2F;starbridge.ai&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;starbridge.ai&#x2F;</a> Starbridge is building an AI platform that turns large-scale public and enterprise data into reliable sales insights. We are early, moving fast, and building from zero to one, so every role here comes with huge ownership and product impact.<p>Senior Product Engineer: (Full-stack, React&#x2F;TypeScript + backend in a typed language, 5+ years) You&#x27;ll work closely with product, design and the rest of engineering to ship features end to end across the platform, from the data model and APIs through to the UI.<p>Software Engineer, Federal: (Python + React&#x2F;TypeScript, 1–5 years of experience) Starbridge Federal is a small team inside Starbridge focused on companies selling to the federal government. You&#x27;ll own the federal product end to end, from idea to production, including semantic search and AI-driven workflows that help companies find and win federal opportunities. U.S. citizenship required, as this role has access to our federal environment.<p>Senior Security &amp; Infrastructure Engineer, Federal: (5+ years in security, infrastructure, platform or SRE) Focused on cloud security and hardening, vulnerability management, and the technical side of our compliance program, including FedRAMP. You&#x27;ll also share responsibility for infrastructure and reliability with the engineering team. Our stack is AWS, GCP, Kubernetes&#x2F;EKS, Terraform, PostgreSQL and Redis. U.S. citizenship required, as this role has access to our federal environment.<p>We&#x27;re looking to build our in-person team in NYC!\nApply: <a href=\"https:&#x2F;&#x2F;starbridge.ai&#x2F;careers\" rel=\"nofollow\">https:&#x2F;&#x2F;starbridge.ai&#x2F;careers</a> and mention HackerNews or email recruiting@starbridge.ai with your resume in pdf format.",
+      "title": null,
+      "type": "comment",
+      "url": null
+    }
+  ]
+}
