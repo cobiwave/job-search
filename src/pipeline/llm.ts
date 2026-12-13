@@ -26,7 +26,7 @@ export const LlmConfigSchema = z.object({
       notEligibleCap: z.number().default(20),
       timezoneBad: z.number().default(-15),
       seniorityJunior: z.number().default(-25),
-      seniorityMid: z.number().default(-5),
+      seniorityMid: z.number().default(0),
     })
     .prefault({}),
 });
@@ -77,7 +77,7 @@ const INSTRUCTIONS = `You evaluate job postings for ONE specific candidate (prof
 Write pros, cons and summary in Spanish, short and specific to this posting vs the profile.
 
 score (0-100) = how worth it is for this candidate to apply:
-- 90-100: senior frontend-focused role, strong stack match, clearly open to Argentina/LATAM, fully remote, pay in range or not stated.
+- 90-100: senior or mid-level frontend-focused role (React/Next.js), strong stack match, clearly open to Argentina/LATAM, fully remote, pay in range or not stated.
 - 70-89: good fit with one minor gap.
 - 40-69: partial fit (full-stack/backend-heavy, stack mismatch, unclear eligibility).
 - 0-39: poor fit (mainly backend/mobile, junior, not remote, excluded country, or something the candidate explicitly does not want).
@@ -88,6 +88,7 @@ How to read the posting:
 - "Mobile-first" and "responsive" mean web UI, not native mobile apps.
 - Only penalize technologies the candidate does not want when they are the main or required stack of the role.
 - A full-stack role that is mostly frontend (React/Next.js UI work) is a good fit.
+- A mid-level role is not a gap for this candidate; do not lower the score for seniority unless it is junior.
 - If the role REQUIRES substantial backend work (backend languages/frameworks, databases or APIs listed as requirements, not nice-to-haves), it is at most a partial fit: score 50-70 depending on how much of the work is frontend.
 
 Fields:

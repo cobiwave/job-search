@@ -195,7 +195,7 @@
     {
       "id": "mid_level",
       "label": "Mid level",
-      "weight": -1,
+      "weight": 0,
       "when": {
         "title": [
           "\\bmid[- ]?level\\b|\\bmid\\b|\\bmiddle\\b|\\bintermediate\\b|\\b(ii|ic[12]|l[1-3])\\b"

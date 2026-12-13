@@ -9,6 +9,6 @@
     "notEligibleCap": 20,
     "timezoneBad": -15,
     "seniorityJunior": -25,
-    "seniorityMid": -5
+    "seniorityMid": 0
   }
 }
