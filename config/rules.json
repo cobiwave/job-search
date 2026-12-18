@@ -18,7 +18,7 @@
       "\\bdesign systems? engineer\\b"
     ],
     "generic": {
-      "$comment": "Títulos genéricos (Senior Software Engineer, Full-Stack...) pasan el gate si la descripción menciona React (no React Native). No suman title_frontend.",
+      "$comment": "Títulos genéricos (Senior Software Engineer, Full-Stack...) pasan el gate si la descripción menciona React (no React Native). No suman title_frontend, salvo Full-Stack / Fullstack / Full Stack (+3).",
       "enabled": true,
       "titlePatterns": [
         "\\b(software|product|full[- ]?stack|application|web) (engineer|developer)\\b|\\bsoftware development engineer\\b|\\b(senior|sr\\.?|staff|principal|lead) engineer\\b|\\bfull[- ]?stack\\b|\\bdesarrollador|\\bingenier[oa](\\(a\\))? de software\\b"
@@ -159,11 +159,11 @@
   "scoring": [
     {
       "id": "title_frontend",
-      "label": "Título frontend",
+      "label": "Título frontend / full-stack",
       "weight": 3,
       "when": {
         "title": [
-          "front[- ]?end|\\bui engineer\\b|\\bdesign systems?\\b"
+          "front[- ]?end|full[- ]?stack|\\bui engineer\\b|\\bdesign systems?\\b"
         ]
       }
     },
@@ -195,7 +195,7 @@
     {
       "id": "mid_level",
       "label": "Mid level",
-      "weight": -1,
+      "weight": 0,
       "when": {
         "title": [
           "\\bmid[- ]?level\\b|\\bmid\\b|\\bmiddle\\b|\\bintermediate\\b|\\b(ii|ic[12]|l[1-3])\\b"

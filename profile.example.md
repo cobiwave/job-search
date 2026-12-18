@@ -7,6 +7,7 @@ mantenelo CORTO (idealmente < 400 palabras). Cada palabra cuesta tokens en cada 
 
 ## Rol y seniority
 Senior Frontend Engineer. <años> años de experiencia (<años> en React).
+Abierto a roles frontend mid-level y senior.
 
 ## Stack
 - Fuerte: React, TypeScript, Next.js, ...

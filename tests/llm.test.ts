@@ -87,9 +87,9 @@ describe('costo y puntaje final', () => {
     expect(computeFinalScore({ ...GOOD, score: 90, eligibleFromArgentina: false }, cfg.adjustments)).toBe(20);
   });
 
-  it('timezone bad, junior y mid restan; el resultado queda en 0..100', () => {
+  it('timezone bad y junior restan, mid no; el resultado queda en 0..100', () => {
     expect(computeFinalScore({ ...GOOD, score: 80, timezoneFit: 'bad' }, cfg.adjustments)).toBe(65);
-    expect(computeFinalScore({ ...GOOD, score: 80, seniority: 'mid' }, cfg.adjustments)).toBe(75);
+    expect(computeFinalScore({ ...GOOD, score: 80, seniority: 'mid' }, cfg.adjustments)).toBe(80);
     expect(computeFinalScore({ ...GOOD, score: 10, seniority: 'junior', timezoneFit: 'bad' }, cfg.adjustments)).toBe(0);
     expect(computeFinalScore(GOOD, cfg.adjustments)).toBe(88);
   });

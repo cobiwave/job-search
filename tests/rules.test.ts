@@ -181,6 +181,19 @@ describe('match de título', () => {
     expect(r.reasons.some((x) => x.startsWith('+3 title_frontend'))).toBe(false);
   });
 
+  it('full-stack en el título suma +3 title_frontend (una sola vez aunque diga también Frontend)', () => {
+    for (const title of ['Senior Full-Stack Engineer', 'Fullstack Developer', 'Full Stack Engineer (React)']) {
+      const r = evalJob({ title, location: 'Remote - LATAM', description: 'React and TypeScript.' });
+      expect(r.reasons.some((x) => x.startsWith('+3 title_frontend'))).toBe(true);
+    }
+    const both = evalJob({ title: 'Frontend / Full-Stack Engineer', location: 'Remote - LATAM', description: 'React.' });
+    expect(both.reasons.filter((x) => x.startsWith('+3 title_frontend'))).toHaveLength(1);
+  });
+
+  it('full-stack sin React en la descripción sigue sin pasar el gate', () => {
+    expect(evalJob({ title: 'Senior Full-Stack Engineer', location: 'Remote - LATAM', description: 'Go and Postgres.' }).discardRule).toBe('title_mismatch');
+  });
+
   it('gate genérico: sin React (o solo React Native) en la descripción → title_mismatch', () => {
     const base = { title: 'Senior Software Engineer', location: 'Remote - LATAM' };
     expect(evalJob({ ...base, description: 'Go, Kubernetes and Postgres.' }).discardRule).toBe('title_mismatch');

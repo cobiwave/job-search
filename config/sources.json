@@ -22,7 +22,7 @@
     "maxThreadAgeDays": 40
   },
   "getonboard": {
-    "queries": ["frontend", "react", "front-end"],
+    "queries": ["frontend", "react", "front-end", "fullstack", "full stack", "full-stack"],
     "perPage": 50,
     "maxPages": 2
   }
