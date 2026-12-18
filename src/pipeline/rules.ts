@@ -60,7 +60,8 @@ export const RulesConfigSchema = z.object({
     patterns: z.array(regexString).min(1),
     /**
      * Gate secundario para títulos genéricos ("Senior Software Engineer", "Full-Stack"): pasan el
-     * match de título solo si la descripción menciona el stack. No suman el bonus de título frontend.
+     * match de título solo si la descripción menciona el stack. No suman el bonus de título frontend
+     * (salvo full-stack, que sí lo suma vía la regla title_frontend).
      */
     generic: z
       .object({

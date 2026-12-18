@@ -47,7 +47,7 @@ export const SourcesConfigSchema = z.object({
     .prefault({}),
   getonboard: z
     .object({
-      queries: z.array(z.string()).default(['frontend', 'react', 'front-end']),
+      queries: z.array(z.string()).default(['frontend', 'react', 'front-end', 'fullstack', 'full stack', 'full-stack']),
       perPage: z.number().int().min(1).max(100).default(50),
       maxPages: z.number().int().min(1).default(2),
     })

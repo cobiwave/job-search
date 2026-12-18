@@ -143,7 +143,7 @@ Puntos (umbral **6**):
 
 | Regla | Peso | Regla | Peso |
 |---|---|---|---|
-| title_frontend | +3 | contractor_eor | +1 |
+| title_frontend (incluye full-stack) | +3 | contractor_eor | +1 |
 | location_latam (LATAM / Argentina) | +3 | timezone | +1 |
 | senior / staff / lead | +2 | company_country | +1 |
 | react | +2 | gob_fully_remote | +2 |
@@ -163,7 +163,7 @@ Puntos (umbral **6**):
 
 **Gate genérico (`titleMatch.generic`, activado con OK del usuario)**
 - Los títulos genéricos ("Senior Software Engineer", "Staff Engineer", "Full-Stack", "Product Engineer", "Desarrollador", "Ingeniero de Software") pasan el match de título si la descripción menciona React (no React Native).
-- No suman el +3 de `title_frontend`, así que necesitan señales de seniority y ubicación para llegar al umbral. Queda registrado como `+0 generic_title` en `rule_reasons`.
+- No suman el +3 de `title_frontend` (excepto Full-Stack / Fullstack / Full Stack, que sí lo suman desde 2026-12-15), así que necesitan señales de seniority y ubicación para llegar al umbral. Queda registrado como `+0 generic_title` en `rule_reasons`.
 - El ruido de backend lo frena `title_non_frontend_area` (−3). Ejemplo: Customer.io "Senior SWE, Backend" queda bajo el umbral.
 - Recupera los mejores matches de la base: Mural ×4 (**Argentina Remote**), Wagmo LATAM, Hispanos Comunidad LATAM, MetaMask, Mercury Full-Stack.
 - Se desactiva con `"enabled": false`.
